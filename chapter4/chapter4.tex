@@ -1,0 +1,87 @@
+\chapter{能带论}
+
+每个状态k在动量空间所占体积
+\[
+\frac{\boldsymbol{b}_1}{N_1} \cdot \left( \frac{\boldsymbol{b}_2}{N_2} \times \frac{\boldsymbol{b}_3}{N_3} \right) = \frac{(2\pi)^3}{N\varOmega} = \frac{(2\pi)^3}{V}
+\]\\
+
+k空间状态密度: 
+\[
+2 \times \frac{N\varOmega}{(2\pi)^3} = 2 \times \frac{V}{(2\pi)^3} 
+\]\\
+
+k空间状态数(每个能带所能容纳的状态数):
+\[
+Z = 2 \times \frac{N\varOmega}{(2\pi)^3} \times \varOmega^* = 2N 
+\]\\
+
+能态密度为
+\[
+N(E) = \frac{dZ}{dE}
+\]\\
+
+态密度公式:
+\[
+N_n(E) \equiv \frac{2V}{(2\pi)^3} \int_{\Omega^*} \delta \left[ E - E_n(\boldsymbol{k}) \right] d\boldsymbol{k}
+\]
+
+\begin{equation}
+\left\{
+\begin{aligned}
+&N_n(E) = 2 \frac{V}{(2\pi)^3} \int \frac{dS_E}{|\nabla_k E_n(\boldsymbol{k})|} &\quad \text{(三维)} \\
+&N_n(E) = 2 \frac{S}{(2\pi)^2} \int \frac{dl_E}{|\nabla_k E_n(\boldsymbol{k})|} &\quad \text{(二维)} \\
+&N_n(E) = 2 \frac{L}{2\pi} \frac{2}{dE_n(\boldsymbol{k})/dk} &\quad \text{(一维)}
+\end{aligned}
+\right.
+\end{equation}
+
+\rule{\textwidth}{1pt}
+
+{\Large 紧束缚近似(P136、P144)}
+
+\textcolor{blue}{\( s = l - l' \)}
+\[
+J(l-l') = J(s) = -\int \varphi_n^*(\xi - (l-l')) \left[ V(\xi) - U(\xi) \right] \varphi_n(\xi) \, d\xi
+\]
+\textcolor{blue}{\( V(\xi) - U(\xi) \) 周期性势场减去原子的势场，仍为负值。}
+
+能量本征值
+\[
+E(\boldsymbol{k}) = E_n - \sum_{s} J(s) \, e^{-i \boldsymbol{k} \cdot s}
+\]
+
+\textcolor{red}{晶场劈裂 $s=0$}
+\begin{equation}
+J(0) = J_0 = - \int \left[ V(\xi) - U(\xi) \right] \left| \varphi_n(\xi) \right|^2 d\xi
+\end{equation}
+
+\textcolor{red}{交叠积分 $s \neq 0$}
+\begin{equation}
+J(s)
+\end{equation}
+
+\textcolor{red}{紧束缚近似的能量色散关系}
+\begin{equation}
+E(\boldsymbol{k}) = E_n - J(0) - \sum_{s \neq 0}^{nn} J(\boldsymbol{R}_s) \, e^{-i \boldsymbol{k} \cdot \boldsymbol{R}_s}
+\end{equation}
+
+
+
+\rule{\textwidth}{1pt}
+
+布洛赫波包的群速度
+\[
+\mathbf{v}(\mathbf{k}) = \dot{\mathbf{r}} = \frac{1}{\hbar} \nabla_{\mathbf{k}} E_n(\mathbf{k})
+\]
+
+波包的群速度等于布洛赫波的平均动量除以电子质量
+\[
+v(k) = \frac{1}{\hbar} \nabla_k E(k) = \frac{\langle k | \hat{p} | k \rangle}{m}
+\]
+
+
+有效质量：
+\[
+\frac{1}{m^*} = \frac{1}{\hbar^2} \nabla_{\boldsymbol{k}} \nabla_{\boldsymbol{k}} E(\boldsymbol{k})
+\]
+

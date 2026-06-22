@@ -1,0 +1,215 @@
+% 正文开始
+\chapter{量子力学基本原理}
+
+\section{波函数与概率诠释}
+
+\begin{definition}{波函数}{wavefunction}
+在量子力学中，一个系统的状态由波函数 $\psi(\vb{r}, t)$ 完全描述。波函数是复值函数，其模平方 $|\psi(\vb{r}, t)|^2$ 给出了在位置 $\vb{r}$ 处、时刻 $t$ 找到粒子的概率密度：
+\begin{equation}
+    P(\vb{r}, t) = |\psi(\vb{r}, t)|^2
+\end{equation}
+波函数必须满足归一化条件：
+\begin{equation}
+    \int_{-\infty}^{\infty} |\psi(\vb{r}, t)|^2 \dd^3 r = 1
+\end{equation}
+\end{definition}
+
+\section{Dirac符号}
+
+在 Dirac 符号中，量子态用 \textbf{ket} 表示：
+\begin{equation}
+    \ket{\psi}
+\end{equation}
+其共轭转置用 \textbf{bra} 表示：
+\begin{equation}
+    \bra{\psi} = \left( \ket{\psi} \right)^\dagger
+\end{equation}
+内积表示为：
+\begin{equation}
+    \braket{\phi}{\psi} = \int \phi^*(\vb{r}) \psi(\vb{r}) \dd^3 r
+\end{equation}
+
+\chapter{Schrödinger方程}
+
+\section{时间相关Schrödinger方程}
+
+\begin{postulate}{时间演化公理}{time-evolution}
+量子态的时间演化由含时Schrödinger方程描述：
+\begin{equation}
+    i\hbar \frac{\partial}{\partial t} \ket{\psi(t)} = \opH \ket{\psi(t)}
+\end{equation}
+其中 $\opH$ 是系统的哈密顿算符。
+\end{postulate}
+
+对于位置空间中的波函数：
+\begin{equation}
+    i\hbar \frac{\partial \psi(\vb{r}, t)}{\partial t} = \opH \psi(\vb{r}, t) = \left[ -\frac{\hbar^2}{2m} \nabla^2 + V(\vb{r}, t) \right] \psi(\vb{r}, t)
+\end{equation}
+
+\begin{note}
+注意：这里的 $\hbar = h/(2\pi)$ 是约化普朗克常数。
+\end{note}
+
+\section{定态Schrödinger方程}
+
+当势能不显含时间时，我们可以分离变量：
+\begin{equation}
+    \psi(\vb{r}, t) = \phi(\vb{r}) T(t)
+\end{equation}
+
+\begin{derivation}
+分离变量过程：
+\begin{align*}
+    i\hbar \frac{\partial}{\partial t} [\phi(\vb{r}) T(t)] &= \opH [\phi(\vb{r}) T(t)] \\
+    i\hbar \phi(\vb{r}) \frac{dT}{dt} &= T(t) \opH \phi(\vb{r}) \\
+    \frac{i\hbar}{T(t)} \frac{dT}{dt} &= \frac{1}{\phi(\vb{r})} \opH \phi(\vb{r}) = E
+\end{align*}
+得到两个方程：
+\begin{align*}
+    i\hbar \frac{dT}{dt} &= E T(t) \quad \Rightarrow \quad T(t) = e^{-iEt/\hbar} \\
+    \opH \phi(\vb{r}) &= E \phi(\vb{r})
+\end{align*}
+\end{derivation}
+
+\chapter{一维问题示例}
+
+\section{无限深方势阱}
+
+考虑势能：
+\begin{equation}
+    V(x) = 
+    \begin{cases}
+        0, & 0 < x < a \\
+        \infty, & \text{其他}
+    \end{cases}
+\end{equation}
+
+\begin{example}{无限深势阱的解}{infinite-well}
+定态解为：
+\begin{equation}
+    \psi_n(x) = \sqrt{\frac{2}{a}} \sin\left(\frac{n\pi x}{a}\right), \quad n = 1, 2, 3, \dots
+\end{equation}
+能量本征值为：
+\begin{equation}
+    E_n = \frac{n^2 \pi^2 \hbar^2}{2ma^2}
+\end{equation}
+\end{example}
+
+\section{谐振子}
+
+哈密顿量：
+\begin{equation}
+    \opH = \frac{\opP^2}{2m} + \frac{1}{2} m\omega^2 \opX^2
+\end{equation}
+
+\begin{theorem}{谐振子的代数解法}{harmonic-oscillator}
+使用升降算符：
+\begin{align}
+    \hat{a} &= \sqrt{\frac{m\omega}{2\hbar}} \left( \opX + \frac{i}{m\omega} \opP \right) \\
+    \hat{a}^\dagger &= \sqrt{\frac{m\omega}{2\hbar}} \left( \opX - \frac{i}{m\omega} \opP \right)
+\end{align}
+哈密顿量可写为：
+\begin{equation}
+    \opH = \hbar\omega \left( \hat{a}^\dagger \hat{a} + \frac{1}{2} \right)
+\end{equation}
+\end{theorem}
+
+\chapter{算符与对易关系}
+
+\section{基本对易关系}
+
+位置和动量算符满足：
+\begin{equation}
+    [\opX_i, \opP_j] = i\hbar \delta_{ij}
+\end{equation}
+
+\section{不确定性原理}
+
+\begin{theorem}{不确定性原理}{uncertainty-principle}
+对于任意两个厄米算符 $\opA$ 和 $\opB$：
+\begin{equation}
+    \Delta A \cdot \Delta B \geq \frac{1}{2} \abs{\expect{[\opA, \opB]}}
+\end{equation}
+特别地，对于位置和动量：
+\begin{equation}
+    \Delta x \cdot \Delta p \geq \frac{\hbar}{2}
+\end{equation}
+\end{theorem}
+
+\chapter{矩阵力学与表象理论}
+
+\section{矩阵表示}
+
+在离散基 $\{\ket{n}\}$ 下，算符 $\opA$ 表示为矩阵：
+\begin{equation}
+    A_{mn} = \bra{m} \opA \ket{n}
+\end{equation}
+
+波函数表示为列向量：
+\begin{equation}
+    \psi_n = \braket{n}{\psi}
+\end{equation}
+
+\begin{exercise}{矩阵表示的练习}{matrix-representation}
+对于二维希尔伯特空间中的算符 $\opA$，在基 $\{\ket{1}, \ket{2}\}$ 下的矩阵表示为：
+\begin{equation}
+    \opA = \begin{pmatrix}
+        A_{11} & A_{12} \\
+        A_{21} & A_{22}
+    \end{pmatrix}
+\end{equation}
+计算 $\expect{\opA}$。
+\end{exercise}
+
+\section{物理常数表}
+
+\begin{table}[htbp]
+    \centering
+    \caption{量子力学常用物理常数}
+    \label{tab:constants}
+    \begin{tabular}{lccc}
+        \toprule
+        常数 & 符号 & 数值 & 单位 \\
+        \midrule
+        约化普朗克常数 & $\hbar$ & \num{1.0545718e-34} & \si{\joule\second} \\
+        电子质量 & $m_e$ & \num{9.1093837e-31} & \si{\kilogram} \\
+        玻尔半径 & $a_0$ & \num{5.2917721e-11} & \si{\meter} \\
+        精细结构常数 & $\alpha$ & \num{7.2973525693e-3} & \\
+        里德伯常数 & $R_\infty$ & \num{1.0973731568e7} & \si{\per\meter} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\chapter*{重要公式总结}
+
+\begin{importantformula}
+量子力学核心公式：
+\begin{enumerate}
+    \item 含时Schrödinger方程：$\displaystyle i\hbar \frac{\partial}{\partial t} \ket{\psi} = \opH \ket{\psi}$
+    \item 定态Schrödinger方程：$\displaystyle \opH \phi = E \phi$
+    \item 概率诠释：$\displaystyle P(\vb{r}, t) = |\psi(\vb{r}, t)|^2$
+    \item 归一化条件：$\displaystyle \int |\psi|^2 \dd^3 r = 1$
+    \item 对易关系：$\displaystyle [\opX_i, \opP_j] = i\hbar \delta_{ij}$
+    \item 不确定性原理：$\displaystyle \Delta x \Delta p \geq \frac{\hbar}{2}$
+    \item 期望值：$\displaystyle \expect{\opA} = \braket{\psi}{\opA}{\psi}$
+    \item 波恩规则：$\displaystyle P_{i\to f} = \abs{\braket{f}{i}}^2$
+\end{enumerate}
+\end{importantformula}
+
+% 参考文献
+\begin{thebibliography}{9}
+\bibitem{shankar} 
+R. Shankar. 
+\textit{Principles of Quantum Mechanics}. 
+Springer, 1994.
+
+\bibitem{sakurai} 
+J. J. Sakurai and J. Napolitano. 
+\textit{Modern Quantum Mechanics}. 
+Addison-Wesley, 2011.
+
+\bibitem{griffiths} 
+D. J. Griffiths. 
+\textit{Introduction to Quantum Mechanics}. 
+Cambridge University Press, 2017.
+\end{thebibliography}

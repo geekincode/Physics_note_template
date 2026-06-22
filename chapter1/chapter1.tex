@@ -1,0 +1,152 @@
+\chapter{晶体的结构及其对称性}
+
+\[
+\text{固体的分类}
+\left\{
+\begin{array}{l}
+\text{晶体 (Crystal)} \\
+\text{准晶体 (Quasicrystal)} \\
+\text{非晶体 (Non-crystal)}
+\end{array}
+\right.
+\]
+
+
+\section{晶格及其平移对称性}
+{\large\color{qmblue}一、晶体结构及基元}
+
+晶体结构由基元在空间周期性排列而成。基元是晶体结构的基本重复单元，通常由一个或多个原子组成。
+
+{\textbf{(1) 简单立方晶格Simple Cubic}}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\textwidth]{chapter1/figures/Simple_Cubic.png}
+    \caption{简单立方晶格(sc)}\label{fig:simple-cubic}
+\end{figure}
+
+{\color{red}配位数n}：一个原子周围\underline{最近邻的原子数}，描写晶体中粒子排列的紧密程度。
+
+{\textbf{(2) 体心立方晶格Body-Centered Cubic}}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        体心立方晶格中，A层原子球的距离等于A-A层之间的距离，因此A层原子球的间隙：
+        \[
+        \varDelta  = \frac{4r_0}{\sqrt{3}} - 2r_0 = 0.31r_0
+        \]
+    \end{minipage}
+    % \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{chapter1/figures/Body-Centered_Cubic.png}
+        \caption{体心立方晶格(bcc)}\label{fig:Body-Centered Cubic}
+    \end{minipage}
+\end{figure}
+
+\qquad
+
+{\textbf{(3) 密堆(close-packed)晶体结构}}
+
+密堆晶体结构具有最高的原子堆积效率，常见的有面心立方(fcc)和六方密堆(hcp)两种类型。
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.25\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{chapter1/figures/HCP.png}
+        \caption{六角密排晶格结构(hexagonal close-packed HCP)}\label{fig:HCP}
+    \end{minipage}
+    % \hfill
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \includegraphics[width=0.8\textwidth]{chapter1/figures/Body-Centered_Cubic.png}
+        \caption{面心立方晶格(face-centered cubic, FCC)}\label{fig:fcc}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{chapter1/figures/FCCandHCP.png}
+    \caption{FCC和HCP对比}\label{fig:FCCandHCP}
+\end{figure}
+
+堆积密度$f$(stacking density): \[\frac{\text{原子球体积}}{\text{占据的有效空间体积}}\]
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{chapter1/figures/stacking density.png}
+    \caption{堆积密度}\label{fig:stacking density}
+\end{figure}
+
+\textcolor[HTML]{FF3333}{简单晶格(布拉维格子)}：由完全等价的一种原子构成，
+即从一个原子到另一任意原子的平移，晶格完全复原，
+包含简单立方晶格、体心立方晶格、面心立方晶格等。
+\underline{简单立方晶格的单胞和原胞相同}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        简单立方晶格的单胞和原胞相同\\
+        基矢 \( a_1 = a\mathbf{i}, \, a_2 = a\mathbf{j}, \, a_3 = a\mathbf{k} \)\\
+        原胞体积  
+        $V = a_1 \cdot (a_2 \times a_3) = a^3$
+    \end{minipage}
+    % \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.6\textwidth]{chapter1/figures/简单立方晶格.png}
+        \caption{简单立方晶格}\label{fig:简单立方晶格}
+    \end{minipage}
+\end{figure}
+
+
+% \begin{equation}\label{eq:legendre}
+% (1 - x^2)\,\frac{d^2 \Theta(x)}{d x^2}
+% - 2x\,\frac{d \Theta(x)}{d x}
+% + \left[\ell(\ell+1) - \frac{m^2}{1 - x^2}\right]\Theta(x) = 0
+% \end{equation}
+
+% \[
+% \vec{E} \approx \frac{1}{4\pi\epsilon_0} \frac{3(\vec{p} \cdot \hat{r})\hat{r} - \vec{p}}{r^3}
+% \]
+
+% \[
+% \nabla\left(\frac{\vec{p} \cdot \vec{r}}{r^3}\right)
+% \]
+
+% \[
+% \nabla = \frac{\partial}{\partial r} \hat{r} + \frac{1}{r} \frac{\partial}{\partial \theta} \hat{\theta} + \frac{1}{r \sin\theta} \frac{\partial}{\partial \phi} \hat{\phi}
+% \]
+
+% \[
+% \nabla^2
+% \left( \frac{1}{R} \right) = -4\pi\delta(\vec{R})
+% \]
+
+\textcolor[HTML]{FF3333}{群的定义}:\\
+(1)群的闭合性
+\[\text{若}\, g_i, g_j \in G,\, \text{则}\quad g_k = g_i g_j\in G\]
+(2)乘法的结合律：
+\[g_i(g_j g_k) = (g_i g_j)g_k\]
+(3)
+\[\text{存在单位元素}E,\text{使得所有元素满足}Eg_i = g_i\]
+(4)
+\[\text{对于任意元素}g_i,\text{存在逆元素}g_i^{-1}\text{，满足}g_i g_i^{1} = E\]
+
+
+% \begin{definition}{波函数}{wavefunction}
+% 在量子力学中，一个系统的状态由波函数 $\psi(\vb{r}, t)$ 完全描述。波函数是复值函数，其模平方 $|\psi(\vb{r}, t)|^2$ 给出了在位置 $\vb{r}$ 处、时刻 $t$ 找到粒子的概率密度：
+% \begin{equation}
+%     P(\vb{r}, t) = |\psi(\vb{r}, t)|^2
+% \end{equation}
+% 波函数必须满足归一化条件：
+% \begin{equation}
+%     \int_{-\infty}^{\infty} |\psi(\vb{r}, t)|^2 \dd^3 r = 1
+% \end{equation}
+% \end{definition}
+
+

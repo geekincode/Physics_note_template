@@ -1,0 +1,38 @@
+\chapter{晶格动力学}
+
+声子分布: 
+\[
+n(\omega) = \frac{1}{e^{\hbar \omega / k_B T} - 1}
+\]
+
+若模式密度为: $g(\omega)$, 则总声子数为:
+\[
+N = \int_{0}^{\omega_D} n(\omega) g(\omega) d\omega
+\]
+
+总能量
+\[
+E = \int_{0}^{\omega_D} \hbar \omega n(\omega) g(\omega) d\omega
+\]\\
+
+色散关系
+\[
+\quad \omega = cq^2 \quad \nabla_q \omega(q) = 2cq \quad q = \sqrt{\frac{\omega}{c}}
+\]
+
+
+声子态密度：
+三维情况，等频面是球面 $S=4\pi q^2$
+\[
+\rho(\omega) = \frac{V}{(2\pi)^3} \int \frac{dS}{|\nabla_q \omega(q)|} = \frac{V}{(2\pi)^3} \frac{4\pi q^2}{2cq} = \frac{V}{(2\pi)^2 c^{3/2}} \sqrt{\omega}
+\]
+
+二维情况，等频面是圆 $S=2\pi q$
+\[
+\rho(\omega) = \frac{S}{(2\pi)^2} \int \frac{dl}{|\nabla_q \omega(q)|} = \frac{S}{(2\pi)^2} \frac{2\pi q}{2cq} = \frac{S}{4\pi c}
+\]
+
+一维情况，等频面是两个点
+\[
+\rho(\omega) = \frac{L}{2\pi} \frac{1}{|\nabla_q \omega(q)|} \times 2 = \frac{L}{\pi} \frac{1}{2cq} = \frac{L}{2\pi \sqrt{c\omega}}
+\]
